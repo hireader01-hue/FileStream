@@ -14,7 +14,7 @@ interface ExtractedMedia {
   fileId: string;
 }
 
-function extractMediaFromMessage(message: any): ExtractedMedia | null {
+function extractMediaFromMessage(message: NonNullable<Context['message']>): ExtractedMedia | null {
   if (message.document) {
     const doc = message.document;
     return {
@@ -149,9 +149,10 @@ export function registerMediaControllers(bot: Bot<Context>, env: AppEnv, userSer
         reply_markup: keyboard,
         link_preview_options: { is_disabled: true },
       });
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error('Error forwarding or generating link:', err);
-      await ctx.reply(`❌ Failed to process file: ${err?.message || 'Internal error'}`, {
+      const errorMessage = err instanceof Error ? err.message : 'Internal error';
+      await ctx.reply(`❌ Failed to process file: ${errorMessage}`, {
         reply_parameters: { message_id: ctx.message.message_id },
       });
     }

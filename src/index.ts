@@ -1,12 +1,13 @@
 import { Hono } from 'hono';
-import { Bot, Context, webhookCallback } from 'grammy';
+import { Bot, Context } from 'grammy';
 import { AppEnv } from './config/env';
 import { UserService } from './services/user.service';
 import { registerCommandControllers } from './controllers/command.controller';
 import { registerMediaControllers } from './controllers/media.controller';
 import { registerCallbackControllers } from './controllers/callback.controller';
+import { createHealthRoutes } from './routes/health.route';
 import { createPlayerRoute } from './routes/player.route';
-import { APP_CONSTANTS } from './config/constants';
+import { createWebhookRoute } from './routes/webhook.route';
 
 type Variables = {
   userService: UserService;
@@ -28,46 +29,15 @@ function getBot(env: AppEnv, userService: UserService): Bot<Context> {
   return cachedBot;
 }
 
+// Global user service middleware
 app.use('*', async (c, next) => {
   c.set('userService', new UserService(c.env.USERS_KV));
   await next();
 });
 
-// Modern Edge Web Player
+// Modular Routes
+app.route('/', createHealthRoutes());
 app.route('/', createPlayerRoute());
-
-// Health & Root Status
-app.get('/', (c) => {
-  return c.json({
-    message: 'Turbo File Stream Bot Edge (grammY) is running.',
-    ok: true,
-    version: APP_CONSTANTS.VERSION,
-    platform: 'Cloudflare Workers (Edge)',
-  });
-});
-
-app.get('/health', (c) => {
-  return c.json({ status: 'healthy', timestamp: Date.now() });
-});
-
-app.get('/api/stats', async (c) => {
-  const userService = c.get('userService');
-  const totalUsers = await userService.getTotalUsersCount();
-  return c.json({
-    ok: true,
-    total_users: totalUsers,
-    version: APP_CONSTANTS.VERSION,
-  });
-});
-
-// Telegram Webhook
-const handleWebhook = async (c: any) => {
-  const userService = c.get('userService');
-  const bot = getBot(c.env, userService);
-  return webhookCallback(bot, 'std/http')(c.req.raw);
-};
-
-app.post('/webhook', handleWebhook);
-app.post('/', handleWebhook);
+app.route('/', createWebhookRoute(getBot));
 
 export default app;
