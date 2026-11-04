@@ -1,0 +1,7 @@
+# Local Development Environment Variables
+BOT_TOKEN=YOUR_TELEGRAM_BOT_TOKEN
+LOG_CHANNEL_ID=-100XXXXXXXXXX
+ORIGIN_STREAM_URL=https://stream.yourdomain.com
+UPDATES_CHANNEL=https://t.me/yourchannel
+SPEED_REPORT_URL=https://t.me/yourchannel
+EDGE_URL=https://your-worker.workers.dev

@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tg-stream-edge",
+  "main": "src/index.ts",
+  "compatibility_date": "2024-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "LOG_CHANNEL_ID": "-1003585558949",
+    "ORIGIN_STREAM_URL": "https://stream.stream-bot.workers.dev",
+    "UPDATES_CHANNEL": "https://t.me/indiascocialpanel",
+    "SPEED_REPORT_URL": "https://t.me/indiascocialpanel",
+    "EDGE_URL": "https://tg-stream-edge.stream-bot.workers.dev"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "USERS_KV",
+      "id": "3792d7403876417f95c620111e6d6ce6"
+    }
+  ]
+}

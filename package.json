@@ -1,0 +1,22 @@
+{
+  "name": "tg-filestreambot-edge",
+  "version": "1.0.0",
+  "description": "Serverless Telegram File Stream & Download Bot powered by grammY & Cloudflare Workers",
+  "main": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "grammy": "^1.31.0",
+    "hono": "^4.7.1",
+    "tg-file-id": "^2.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241022.0",
+    "@types/node": "^26.6.6",
+    "typescript": "^5.6.3",
+    "wrangler": "^3.84.0"
+  }
+}
