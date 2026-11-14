@@ -112,7 +112,7 @@ export function registerMediaControllers(bot: Bot<Context>, env: AppEnv, userSer
 
       const channelMsgId = forwarded.message_id;
       const hash = computeFileHash(media.fileName, media.fileSize, media.mimeType, media.fileId);
-      const isStreamable = media.mimeType.includes('video') || media.mimeType.includes('audio');
+      const isStreamable = media.mimeType.includes('video') || media.mimeType.includes('audio') || /\.(mp4|mkv|webm|avi|mov|flv|wmv|m4v|ts|3gp|mp3|flac|wav|m4a|aac|ogg)$/i.test(media.fileName);
 
       if (env.USERS_KV) {
         try {
@@ -131,7 +131,7 @@ export function registerMediaControllers(bot: Bot<Context>, env: AppEnv, userSer
         }
       }
 
-      const { streamUrl, downloadUrl, watchUrl } = linkService.generateLinks(
+      const { streamUrl, downloadUrl, watchUrl, openUrl } = linkService.generateLinks(
         channelMsgId,
         hash,
         isStreamable,
@@ -142,7 +142,7 @@ export function registerMediaControllers(bot: Bot<Context>, env: AppEnv, userSer
 
       const sizeFormatted = formatBytes(media.fileSize);
       const card = getFileReadyCard(media.fileName, sizeFormatted, media.mimeType);
-      const keyboard = getFileActionsKeyboard(watchUrl, downloadUrl, streamUrl);
+      const keyboard = getFileActionsKeyboard(watchUrl, downloadUrl, openUrl || streamUrl);
 
       await ctx.reply(card, {
         reply_parameters: { message_id: ctx.message.message_id },

@@ -2,6 +2,7 @@ export interface StreamLinks {
   streamUrl: string;
   downloadUrl: string;
   watchUrl: string | null;
+  openUrl: string;
 }
 
 export class LinkService {
@@ -24,12 +25,14 @@ export class LinkService {
     const streamUrl = `${streamHost}/stream/${messageId}?hash=${hash}`;
     const downloadUrl = `${streamUrl}&d=true`;
 
+    const params = new URLSearchParams({ hash });
+    if (fileName) params.set('name', fileName);
+    if (fileSize) params.set('size', fileSize.toString());
+    if (mimeType) params.set('type', mimeType);
+
+    const openUrl = `${edgeHost}/open/${messageId}?${params.toString()}`;
     let watchUrl: string | null = null;
     if (isStreamable) {
-      const params = new URLSearchParams({ hash });
-      if (fileName) params.set('name', fileName);
-      if (fileSize) params.set('size', fileSize.toString());
-      if (mimeType) params.set('type', mimeType);
       watchUrl = `${edgeHost}/watch/${messageId}?${params.toString()}`;
     }
 
@@ -37,6 +40,7 @@ export class LinkService {
       streamUrl,
       downloadUrl,
       watchUrl,
+      openUrl,
     };
   }
 }
