@@ -6,7 +6,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "vars": {
     "LOG_CHANNEL_ID": "-1003585558949",
-    "ORIGIN_STREAM_URL": "https://stream.stream-bot.workers.dev",
+    "ORIGIN_STREAM_URL": "https://filestream.hireader01.workers.dev/",
     "UPDATES_CHANNEL": "https://t.me/indiascocialpanel",
     "SPEED_REPORT_URL": "https://t.me/indiascocialpanel",
     "EDGE_URL": "https://tg-stream-edge.stream-bot.workers.dev"
