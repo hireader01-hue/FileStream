@@ -9,7 +9,7 @@
     "ORIGIN_STREAM_URL": "https://filestream.hireader01.workers.dev/",
     "UPDATES_CHANNEL": "https://t.me/indiascocialpanel",
     "SPEED_REPORT_URL": "https://t.me/indiascocialpanel",
-    "EDGE_URL": "https://tg-stream-edge.stream-bot.workers.dev"
+    "EDGE_URL": "https://filestream.hireader01.workers.dev"
   },
   "kv_namespaces": [
     {
